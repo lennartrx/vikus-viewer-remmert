@@ -1,0 +1,165 @@
+{
+  "project": {
+    "name": "Remmert Fotoalbum",
+    "quality": 1
+  },
+  "loader": {
+    "info": "data/info.md",
+    "timeline": "data/timeline.csv",
+    "items": "data/data.csv",
+    "layouts": [
+      {
+        "title": "Time"
+      }
+    ],
+    "textures": {
+      "medium": {
+        "size": 256,
+        "url": "data/sprites/spritesheet.json"
+      },
+      "detail": {
+        "size": 1024,
+        "url": "data/1024/"
+      },
+      "big": {
+        "size": 4096,
+        "url": "data/4096/"
+      }
+    }
+  },
+  "delimiter": ";",
+  "sortKeywords": "alphabetical",
+  "filter": {
+    "type": "hierarchical"
+  },
+  "highlightKeywords": {
+    "People:Heinrich Behnke": "dark",
+    "People:Karl Stein": "light",
+    "People:Peter Thullen": "light",
+    "People:Friedrich Karl Sommer": "light",
+    "People:Friedrich Hirzebruch": "light",
+    "People:Hans Grauert": "light",
+    "People:Reinhold Remmert": "light",
+    "Places:Münster": "place",
+    "Places:Edinburgh": "place",
+    "Places:Oberwolfach": "place",
+    "Places:Princeton": "place"
+  },
+  "categoryLabels": {
+    "People": "People",
+    "Places": "Places",
+    "Context": "Historical context"
+  },
+  "style": {
+    "fontColor": "#2d3b43",
+    "fontColorActive": "#eae2cb",
+    "fontBackground": "#295b71",
+    "textShadow": "1px 1px 0px #f8f4e9",
+    "canvasBackground": "#eae2cb",
+    "timelineBackground": "#fff9eb",
+    "timelineFontColor": "#000",
+    "backgroundHeader": "#035151",
+    "fontColorHeader": "#f8774f",
+    "detailBackground": "#EEE",
+    "infoBackground": "#f8f4e9",
+    "infoFontColor": "#2d3b43",
+    "searchbarBackground": "#295b71"
+  },
+  "projection": {
+    "columns": 5,
+    "bottomPadding": -200
+  },
+  "detail": {
+    "structure": [
+      {
+        "name": "ID",
+        "source": "id",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Title",
+        "source": "_shorttitle",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "People",
+        "source": "column._peopleinfo || (column.keywords || []).filter(function(k){ return k.indexOf('People:') === 0; }).map(function(k){ return k.split(':').slice(1).join(':'); }).join(', ')",
+        "display": "column",
+        "type": "function",
+        "fields": [
+          "keywords",
+          "_peopleinfo"
+        ]
+      },
+      {
+        "name": "Further information",
+        "source": "column._links || ''",
+        "fields": [
+          "_links"
+        ],
+        "display": "column",
+        "type": "function"
+      },
+      {
+        "name": "Place",
+        "source": "_place",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Year",
+        "source": "year",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Description",
+        "source": "_description",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Source",
+        "source": "_source",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Historical context",
+        "source": "_historicalcontext",
+        "display": "column",
+        "type": "text"
+      },
+      {
+        "name": "Size",
+        "source": "column.width + ' cm x ' + column.length + ' cm'",
+        "fields": [
+          "width",
+          "length"
+        ],
+        "display": "column",
+        "type": "function"
+      },
+      {
+        "name": "Help us",
+        "source": "column.keywords.indexOf('People:unknown') > -1 ? '<a href=\"mailto:' + utils.config.contactEmail + '?subject=' + encodeURIComponent('Identification: ' + column.id) + '\">Can you identify someone in this photo? Let us know.</a>' : ''",
+        "fields": [
+          "keywords"
+        ],
+        "display": "column helpus",
+        "type": "function"
+      }
+    ]
+  },
+  "timelineCategories": {
+    "muenster": "#cfe0dc",
+    "international": "#f6d5c5",
+    "retrospect": "#d9d3e8"
+  },
+  "minKeywordCount": {
+    "People": 3
+  },
+  "contactEmail": "remmert-album@uni-wuppertal.de"
+}
